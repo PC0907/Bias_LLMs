@@ -1,0 +1,7 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "4709f6c0771f0185a675b046268cdc1d1f2c74ce",
+  "batch_size": 4,
+  "max_new_tokens": 64,
+  "seed": 417
+}
