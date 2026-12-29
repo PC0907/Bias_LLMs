@@ -1,6 +1,6 @@
 # When does a familiar association help a model construct a proof?
 
-**Status** — Exploratory protocol and offline test data. No model results yet.
+**Status** — Exploratory protocol. See the [first Qwen results and follow-up design](experiment_01.md).
 
 ## What would count as progress?
 

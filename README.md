@@ -2,7 +2,7 @@
 
 A model can get more answers right by betting on familiar associations. Can it learn when those associations tend to help **and still solve the exceptions**?
 
-This repository contains an exploratory experiment, an offline data audit, a one-GPU inference runner and paired analysis. No trained model results have been collected. The first milestone is a reproducible behavioral result. Mechanistic work is optional.
+This repository contains an exploratory experiment, an offline data audit, a one-GPU inference runner and paired analysis. The [Qwen3.5-4B pilot analysis and next experiment](docs/experiment_01.md) examine why the first listed rule dominates the model’s choices.
 
 **Start here** · [Bender runbook](bender/README.md) · [Experimental protocol and related work](docs/protocol.md) · [Research decisions](docs/roadmap.md)
 
@@ -48,6 +48,6 @@ Reported rates include malformed replies in the denominator. The scored first ru
 | `bender/` | Environment setup, model staging and Slurm job |
 | `tests/` | Offline data, scoring and inference checks |
 
-After a run, inspect `runs/qwen7b/<stage>/report.md`, `summary.json`, `scored.jsonl` and the original `replies.jsonl`. The manifest records the exact model revision, dataset hashes, runtime, GPU, library versions and runner hash. Keep these together. Local caches, generated data and research outputs are ignored by Git.
+After a run, inspect `runs/qwen7b/<stage>/report.md`, `summary.json`, `scored.jsonl` and the original `replies.jsonl`. The manifest records the exact model revision, dataset hashes, runtime, GPU, library versions and runner hash. Keep these together. The first Qwen3.5-4B results are tracked in `runs/qwen35_4b/`. Git ignores new run directories, caches and generated datasets by default.
 
 For existing replies in the original format, use `python3 pilot.py pilot_data --replies replies.jsonl`. The new report command expects the run manifest as well.
