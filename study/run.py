@@ -86,7 +86,6 @@ def model_class(config):
 
 def generate(model, tokenizer, rows, budget, *, enable_thinking=None):
     import torch
-    from transformers import GenerationConfig
     conversations = [[{"role": "user", "content": r["prompt"]}] for r in rows]
     template_options = {} if enable_thinking is None else {"enable_thinking": enable_thinking}
     inputs = tokenizer.apply_chat_template(
@@ -102,11 +101,17 @@ def generate(model, tokenizer, rows, budget, *, enable_thinking=None):
     if eos is None:
         raise ValueError("Missing end token")
     stop = {eos} if isinstance(eos, int) else set(eos)
-    settings = GenerationConfig(max_new_tokens=budget, do_sample=False, num_beams=1,
-                                pad_token_id=tokenizer.pad_token_id, eos_token_id=eos)
     with torch.inference_mode():
-        outputs = model.generate(input_ids=inputs["input_ids"], attention_mask=inputs["attention_mask"],
-                                 generation_config=settings, use_model_defaults=False)[:, width:].cpu().tolist()
+        generated = model.generate(
+            input_ids=inputs["input_ids"],
+            attention_mask=inputs["attention_mask"],
+            max_new_tokens=budget,
+            do_sample=False,
+            num_beams=1,
+            pad_token_id=tokenizer.pad_token_id,
+            eos_token_id=eos,
+        )
+        outputs = generated[:, width:].cpu().tolist()
     replies = []
     for r, length, tokens in zip(rows, inputs["attention_mask"].sum(dim=1).tolist(), outputs):
         end = next((i for i,tok in enumerate(tokens) if tok in stop), None)
@@ -138,14 +143,16 @@ def execute(data, out, config, checkpoint, device):
                      cuda=torch.version.cuda, packages={p:version(p) for p in
                      ("transformers","torch","tokenizers","huggingface-hub","safetensors")})
     manifest, dest = out / "manifest.json", out / "replies.jsonl"
-    if manifest.exists():
+    if dest.exists():
+        if not manifest.exists():
+            raise ValueError("Replies without manifest. Choose a new output directory.")
         if json.loads(manifest.read_text())["signature"] != signature:
             raise ValueError("Run settings changed. Choose a new output directory.")
-    elif dest.exists():
-        raise ValueError("Replies without manifest. Choose a new output directory.")
+        done = read_rows(dest)
     else:
+        # A failure before the first atomic batch write can leave only a manifest.
         write_json(manifest, dict(signature=signature, started=datetime.now(timezone.utc).isoformat()))
-    done = read_rows(dest) if dest.exists() else []
+        done = []
     if [r["id"] for r in done] != [p["id"] for p in prompts[:len(done)]]:
         raise ValueError("Checkpoint order mismatch")
     if len(done) == len(prompts):

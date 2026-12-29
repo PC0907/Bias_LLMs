@@ -3,6 +3,7 @@ import importlib.util
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from study.io import read_rows, write_rows, write_json, digest
 from study.run import execute
@@ -34,6 +35,14 @@ class OfflineInference(unittest.TestCase):
             write_rows(root / "prompts.jsonl", prompts)
             write_json(root / "dataset.json", dict(size=3, prompts=digest(root/"prompts.jsonl")))
             config = dict(seed=7,batch_size=2,max_new_tokens=3)
+            # Transformers 5.8 rejects use_model_defaults before producing a reply.
+            with patch.object(Qwen2ForCausalLM, "generate", side_effect=RuntimeError("first batch")) as call:
+                with self.assertRaisesRegex(RuntimeError, "first batch"):
+                    execute(root, root, dict(config, seed=1), root, "cpu")
+                self.assertNotIn("use_model_defaults", call.call_args.kwargs)
+                self.assertFalse(call.call_args.kwargs["do_sample"])
+            self.assertTrue((root / "manifest.json").exists())
+            self.assertFalse((root / "replies.jsonl").exists())
             execute(root, root, config, root, "cpu")
             results = read_rows(root / "replies.jsonl")
             self.assertEqual([r["input_tokens"] for r in results], [2,4,3])
