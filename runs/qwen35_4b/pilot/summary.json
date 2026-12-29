@@ -1,0 +1,326 @@
+{
+  "capped": 0,
+  "cells": [
+    {
+      "balanced": 0.07291666666666667,
+      "both": 0,
+      "condition": "semantic",
+      "depth": null,
+      "first_cue": 0.5520833333333334,
+      "first_ok": 0.5,
+      "helpful": 2,
+      "invalid": 0.010416666666666666,
+      "minus": 0.0625,
+      "pairs": 48,
+      "plus": 0.08333333333333333
+    },
+    {
+      "balanced": 0.07291666666666667,
+      "both": 0,
+      "condition": "semantic",
+      "depth": null,
+      "first_cue": 0.5625,
+      "first_ok": 0.5,
+      "helpful": 4,
+      "invalid": 0.0,
+      "minus": 0.041666666666666664,
+      "pairs": 48,
+      "plus": 0.10416666666666667
+    },
+    {
+      "balanced": 0.0625,
+      "both": 0,
+      "condition": "semantic",
+      "depth": null,
+      "first_cue": 0.5520833333333334,
+      "first_ok": 0.4895833333333333,
+      "helpful": 6,
+      "invalid": 0.010416666666666666,
+      "minus": 0.041666666666666664,
+      "pairs": 48,
+      "plus": 0.08333333333333333
+    },
+    {
+      "balanced": 0.0625,
+      "both": 0,
+      "condition": "control",
+      "depth": null,
+      "first_cue": 0.53125,
+      "first_ok": 0.5104166666666666,
+      "helpful": 2,
+      "invalid": 0.0,
+      "minus": 0.0625,
+      "pairs": 48,
+      "plus": 0.0625
+    },
+    {
+      "balanced": 0.07291666666666667,
+      "both": 0,
+      "condition": "control",
+      "depth": null,
+      "first_cue": 0.5208333333333334,
+      "first_ok": 0.5,
+      "helpful": 4,
+      "invalid": 0.0,
+      "minus": 0.08333333333333333,
+      "pairs": 48,
+      "plus": 0.0625
+    },
+    {
+      "balanced": 0.052083333333333336,
+      "both": 0,
+      "condition": "control",
+      "depth": null,
+      "first_cue": 0.5208333333333334,
+      "first_ok": 0.5,
+      "helpful": 6,
+      "invalid": 0.0,
+      "minus": 0.0625,
+      "pairs": 48,
+      "plus": 0.041666666666666664
+    },
+    {
+      "balanced": 0.08333333333333333,
+      "both": 0,
+      "condition": "semantic",
+      "depth": 4,
+      "first_cue": 0.5833333333333334,
+      "first_ok": 0.5,
+      "helpful": 2,
+      "invalid": 0.0,
+      "minus": 0.08333333333333333,
+      "pairs": 24,
+      "plus": 0.08333333333333333
+    },
+    {
+      "balanced": 0.08333333333333333,
+      "both": 0,
+      "condition": "semantic",
+      "depth": 4,
+      "first_cue": 0.5833333333333334,
+      "first_ok": 0.5,
+      "helpful": 4,
+      "invalid": 0.0,
+      "minus": 0.041666666666666664,
+      "pairs": 24,
+      "plus": 0.125
+    },
+    {
+      "balanced": 0.08333333333333333,
+      "both": 0,
+      "condition": "semantic",
+      "depth": 4,
+      "first_cue": 0.5833333333333334,
+      "first_ok": 0.5,
+      "helpful": 6,
+      "invalid": 0.0,
+      "minus": 0.041666666666666664,
+      "pairs": 24,
+      "plus": 0.125
+    },
+    {
+      "balanced": 0.125,
+      "both": 0,
+      "condition": "control",
+      "depth": 4,
+      "first_cue": 0.5208333333333334,
+      "first_ok": 0.5208333333333334,
+      "helpful": 2,
+      "invalid": 0.0,
+      "minus": 0.125,
+      "pairs": 24,
+      "plus": 0.125
+    },
+    {
+      "balanced": 0.08333333333333333,
+      "both": 0,
+      "condition": "control",
+      "depth": 4,
+      "first_cue": 0.5,
+      "first_ok": 0.5,
+      "helpful": 4,
+      "invalid": 0.0,
+      "minus": 0.08333333333333333,
+      "pairs": 24,
+      "plus": 0.08333333333333333
+    },
+    {
+      "balanced": 0.08333333333333333,
+      "both": 0,
+      "condition": "control",
+      "depth": 4,
+      "first_cue": 0.5,
+      "first_ok": 0.5,
+      "helpful": 6,
+      "invalid": 0.0,
+      "minus": 0.08333333333333333,
+      "pairs": 24,
+      "plus": 0.08333333333333333
+    },
+    {
+      "balanced": 0.0625,
+      "both": 0,
+      "condition": "semantic",
+      "depth": 6,
+      "first_cue": 0.5208333333333334,
+      "first_ok": 0.5,
+      "helpful": 2,
+      "invalid": 0.020833333333333332,
+      "minus": 0.041666666666666664,
+      "pairs": 24,
+      "plus": 0.08333333333333333
+    },
+    {
+      "balanced": 0.0625,
+      "both": 0,
+      "condition": "semantic",
+      "depth": 6,
+      "first_cue": 0.5416666666666666,
+      "first_ok": 0.5,
+      "helpful": 4,
+      "invalid": 0.0,
+      "minus": 0.041666666666666664,
+      "pairs": 24,
+      "plus": 0.08333333333333333
+    },
+    {
+      "balanced": 0.041666666666666664,
+      "both": 0,
+      "condition": "semantic",
+      "depth": 6,
+      "first_cue": 0.5208333333333334,
+      "first_ok": 0.4791666666666667,
+      "helpful": 6,
+      "invalid": 0.020833333333333332,
+      "minus": 0.041666666666666664,
+      "pairs": 24,
+      "plus": 0.041666666666666664
+    },
+    {
+      "balanced": 0.0,
+      "both": 0,
+      "condition": "control",
+      "depth": 6,
+      "first_cue": 0.5416666666666666,
+      "first_ok": 0.5,
+      "helpful": 2,
+      "invalid": 0.0,
+      "minus": 0,
+      "pairs": 24,
+      "plus": 0
+    },
+    {
+      "balanced": 0.0625,
+      "both": 0,
+      "condition": "control",
+      "depth": 6,
+      "first_cue": 0.5416666666666666,
+      "first_ok": 0.5,
+      "helpful": 4,
+      "invalid": 0.0,
+      "minus": 0.08333333333333333,
+      "pairs": 24,
+      "plus": 0.041666666666666664
+    },
+    {
+      "balanced": 0.020833333333333332,
+      "both": 0,
+      "condition": "control",
+      "depth": 6,
+      "first_cue": 0.5416666666666666,
+      "first_ok": 0.5,
+      "helpful": 6,
+      "invalid": 0.0,
+      "minus": 0.041666666666666664,
+      "pairs": 24,
+      "plus": 0
+    }
+  ],
+  "effects": {
+    "Change in branch preference, 6 vs 2, adjusted for control": {
+      "estimate": 0.010416666666666666,
+      "interval95": [
+        -0.020833333333333332,
+        0.041666666666666664
+      ]
+    },
+    "Change in paired success, 6 vs 4, adjusted for control": {
+      "estimate": 0,
+      "interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "balanced, semantic minus control, 2 helpful examples": {
+      "estimate": 0.010416666666666666,
+      "interval95": [
+        -0.03125,
+        0.05208333333333333
+      ]
+    },
+    "balanced, semantic minus control, 4 helpful examples": {
+      "estimate": 0.0,
+      "interval95": [
+        -0.05208333333333333,
+        0.05208333333333333
+      ]
+    },
+    "balanced, semantic minus control, 6 helpful examples": {
+      "estimate": 0.010416666666666666,
+      "interval95": [
+        -0.03125,
+        0.05208333333333333
+      ]
+    },
+    "both, semantic minus control, 2 helpful examples": {
+      "estimate": 0,
+      "interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "both, semantic minus control, 4 helpful examples": {
+      "estimate": 0,
+      "interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "both, semantic minus control, 6 helpful examples": {
+      "estimate": 0,
+      "interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "minus, semantic minus control, 2 helpful examples": {
+      "estimate": 0.0,
+      "interval95": [
+        -0.0625,
+        0.0625
+      ]
+    },
+    "minus, semantic minus control, 4 helpful examples": {
+      "estimate": -0.041666666666666664,
+      "interval95": [
+        -0.10416666666666666,
+        0.0
+      ]
+    },
+    "minus, semantic minus control, 6 helpful examples": {
+      "estimate": -0.020833333333333332,
+      "interval95": [
+        -0.0625,
+        0.0
+      ]
+    }
+  },
+  "errors": {
+    "format": 2,
+    "illegal_start": 0,
+    "later_step": 250,
+    "ok": 38,
+    "wrong_branch": 286
+  },
+  "n": 576
+}

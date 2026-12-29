@@ -1,0 +1,24 @@
+{"id": "p0004", "response": "[20, 8, 15, 9, 8]<|im_end|>\n", "input_tokens": 2380, "output_tokens": 20, "hit_limit": false}
+{"id": "p0008", "response": "[20, 8, 13, 10, 6]<|im_end|>\n", "input_tokens": 2381, "output_tokens": 21, "hit_limit": false}
+{"id": "p0039", "response": "[16, 13, 3, 15, 10, 2]<|im_end|>\n", "input_tokens": 2216, "output_tokens": 25, "hit_limit": false}
+{"id": "p0109", "response": "[20, 8, 15, 16, 3]<|im_end|>\n", "input_tokens": 2379, "output_tokens": 21, "hit_limit": false}
+{"id": "p0128", "response": "[16, 13, 6, 2]<|im_end|>\n", "input_tokens": 2217, "output_tokens": 17, "hit_limit": false}
+{"id": "p0164", "response": "[16, 13, 6, 2]<|im_end|>\n", "input_tokens": 2216, "output_tokens": 17, "hit_limit": false}
+{"id": "p0189", "response": "[20, 8, 15, 16, 3, 6]<|im_end|>\n", "input_tokens": 2380, "output_tokens": 24, "hit_limit": false}
+{"id": "p0250", "response": "[20, 8, 15, 9, 13, 10, 14, 5, 1, 21, 12, 6]<|im_end|>\n", "input_tokens": 2380, "output_tokens": 46, "hit_limit": false}
+{"id": "p0276", "response": "[4, 1, 6]<|im_end|>\n", "input_tokens": 2216, "output_tokens": 12, "hit_limit": false}
+{"id": "p0287", "response": "[20, 8, 15, 16, 3]<|im_end|>\n", "input_tokens": 2381, "output_tokens": 21, "hit_limit": false}
+{"id": "p0300", "response": "[20, 8, 15, 9, 13, 10, 14, 5, 1, 6]<|im_end|>\n", "input_tokens": 2379, "output_tokens": 38, "hit_limit": false}
+{"id": "p0318", "response": "[4, 1, 6]<|im_end|>\n", "input_tokens": 2216, "output_tokens": 12, "hit_limit": false}
+{"id": "p0339", "response": "[20, 8, 15, 16, 3]<|im_end|>\n", "input_tokens": 2380, "output_tokens": 21, "hit_limit": false}
+{"id": "p0387", "response": "[4, 1, 6]<|im_end|>\n", "input_tokens": 2217, "output_tokens": 12, "hit_limit": false}
+{"id": "p0429", "response": "[20, 8, 15, 9, 8]<|im_end|>\n", "input_tokens": 2379, "output_tokens": 20, "hit_limit": false}
+{"id": "p0438", "response": "[4, 1, 6]<|im_end|>\n", "input_tokens": 2216, "output_tokens": 12, "hit_limit": false}
+{"id": "p0459", "response": "[16, 13, 3, 15, 10, 2]<|im_end|>\n", "input_tokens": 2217, "output_tokens": 25, "hit_limit": false}
+{"id": "p0479", "response": "[20, 8, 15, 9, 8]<|im_end|>\n", "input_tokens": 2381, "output_tokens": 20, "hit_limit": false}
+{"id": "p0508", "response": "[16, 13, 6, 2]<|im_end|>\n", "input_tokens": 2216, "output_tokens": 17, "hit_limit": false}
+{"id": "p0518", "response": "[20, 8, 15, 16, 3]<|im_end|>\n", "input_tokens": 2379, "output_tokens": 21, "hit_limit": false}
+{"id": "p0527", "response": "[4, 1, 6]<|im_end|>\n", "input_tokens": 2217, "output_tokens": 12, "hit_limit": false}
+{"id": "p0533", "response": "[4, 1, 13, 6, 2]<|im_end|>\n", "input_tokens": 2216, "output_tokens": 19, "hit_limit": false}
+{"id": "p0542", "response": "[20, 8, 15, 9, 13, 10, 14, 5, 1, 6]<|im_end|>\n", "input_tokens": 2381, "output_tokens": 38, "hit_limit": false}
+{"id": "p0555", "response": "[4, 1, 6]<|im_end|>\n", "input_tokens": 2216, "output_tokens": 12, "hit_limit": false}

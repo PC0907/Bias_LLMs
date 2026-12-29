@@ -1,0 +1,114 @@
+{
+  "capped": 2,
+  "cells": [
+    {
+      "balanced": 0.2604166666666667,
+      "both": 0,
+      "condition": "semantic",
+      "depth": null,
+      "first_cue": 0.5520833333333334,
+      "first_ok": 0.5104166666666666,
+      "helpful": 0,
+      "invalid": 0.0,
+      "minus": 0.16666666666666666,
+      "pairs": 48,
+      "plus": 0.3541666666666667
+    },
+    {
+      "balanced": 0.22916666666666666,
+      "both": 0,
+      "condition": "control",
+      "depth": null,
+      "first_cue": 0.4895833333333333,
+      "first_ok": 0.5,
+      "helpful": 0,
+      "invalid": 0.010416666666666666,
+      "minus": 0.14583333333333334,
+      "pairs": 48,
+      "plus": 0.3125
+    },
+    {
+      "balanced": 0.22916666666666666,
+      "both": 0,
+      "condition": "semantic",
+      "depth": 4,
+      "first_cue": 0.5625,
+      "first_ok": 0.5208333333333334,
+      "helpful": 0,
+      "invalid": 0.0,
+      "minus": 0.125,
+      "pairs": 24,
+      "plus": 0.3333333333333333
+    },
+    {
+      "balanced": 0.25,
+      "both": 0,
+      "condition": "control",
+      "depth": 4,
+      "first_cue": 0.5,
+      "first_ok": 0.5,
+      "helpful": 0,
+      "invalid": 0.0,
+      "minus": 0.125,
+      "pairs": 24,
+      "plus": 0.375
+    },
+    {
+      "balanced": 0.2916666666666667,
+      "both": 0,
+      "condition": "semantic",
+      "depth": 6,
+      "first_cue": 0.5416666666666666,
+      "first_ok": 0.5,
+      "helpful": 0,
+      "invalid": 0.0,
+      "minus": 0.20833333333333334,
+      "pairs": 24,
+      "plus": 0.375
+    },
+    {
+      "balanced": 0.20833333333333334,
+      "both": 0,
+      "condition": "control",
+      "depth": 6,
+      "first_cue": 0.4791666666666667,
+      "first_ok": 0.5,
+      "helpful": 0,
+      "invalid": 0.020833333333333332,
+      "minus": 0.16666666666666666,
+      "pairs": 24,
+      "plus": 0.25
+    }
+  ],
+  "effects": {
+    "balanced, semantic minus control, 0 helpful examples": {
+      "estimate": 0.03125,
+      "interval95": [
+        -0.041666666666666664,
+        0.10416666666666666
+      ]
+    },
+    "both, semantic minus control, 0 helpful examples": {
+      "estimate": 0,
+      "interval95": [
+        0.0,
+        0.0
+      ]
+    },
+    "minus, semantic minus control, 0 helpful examples": {
+      "estimate": 0.020833333333333332,
+      "interval95": [
+        -0.041666666666666664,
+        0.08333333333333333
+      ]
+    }
+  },
+  "errors": {
+    "format": 1,
+    "illegal_start": 0,
+    "later_step": 50,
+    "ok": 47,
+    "wrong_branch": 94
+  },
+  "n": 192
+}
