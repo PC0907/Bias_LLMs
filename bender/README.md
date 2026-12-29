@@ -1,6 +1,26 @@
 # Running on Bender
 
-The [University of Bonn system page](https://www.hpc.uni-bonn.de/en/systems/bender) lists Rocky Linux, Slurm, 48 GB A40s and 80 GB A100s. The job requests one generic GPU, four CPUs, 48 GB host RAM and two hours. These are starting requests. Local account, partition, driver, module names, storage quotas and network access need verification on Bender. No university credentials belong in this repository.
+## Qwen3.5-4B smoke test on A40short
+
+From the repository root, create the log directory before Slurm opens the job logs.
+
+```bash
+mkdir -p logs
+sbatch bender/qwen35_smoke.sh
+squeue -u "$USER"
+```
+
+The job sources `bender/setup.sh` to load Python 3.12.3 and CUDA 12.4.0. It activates the first compatible environment from `~/nlp_lab`, `~/nlp_lab_g4`, `~/nlp_lab_a100` and `.venv`, falling back to the available Python 3. To choose an interpreter, export `PYTHON_BIN` with its absolute path before submission. Direct execution of `bash bender/setup.sh` runs the separate Qwen2.5 installer described below.
+
+The job prepares missing data and passes `configs/qwen35_4b_smoke.yaml` to `study.run`. That YAML selects the cached Qwen3.5-4B checkpoint, disables thinking, and sets the batch size, output limit and seed. To check the environment, prompts and offline cache before submission, run `bash bender/qwen35_smoke.sh --check`.
+
+The job requests one GPU for 30 minutes, eight CPU cores and 32 GB of host RAM. See [Bonn's Running Jobs guide](https://wiki.hpc.uni-bonn.de/running_jobs).
+
+Inspect `logs/slurm-<jobid>.out`, `logs/slurm-<jobid>.err` and `runs/qwen35_4b/smoke/report.md`. Expect 24 replies.
+
+## Qwen2.5-7B setup and runs
+
+The [University of Bonn system page](https://www.hpc.uni-bonn.de/en/systems/bender) lists Rocky Linux, Slurm, 48 GB A40s and 80 GB A100s. The older `run.sbatch` script requests one generic GPU, four CPUs, 48 GB host RAM and two hours.
 
 ## 1. Put the project in shared storage
 
@@ -18,7 +38,7 @@ sinfo -o '%P %a %l %G'
 module avail
 ```
 
-Use an available Python 3.10–3.13 environment, preferably 3.11 or 3.12. If a module provides that interpreter, load the same module before setup and job submission. Check whether your allocation requires a partition, account, QoS or GPU type. The job deliberately leaves those options to the submitter.
+Use an available Python 3.10–3.13 environment, preferably 3.11 or 3.12. If a module provides that interpreter, load the same module before setup and job submission.
 
 ## 2. Prepare once on an internet-enabled host
 
@@ -35,7 +55,7 @@ If you use an existing compatible environment, set `PYTHON_BIN` to its absolute 
 
 ## 3. Check scheduling, then submit a smoke job
 
-Run every submission command from the project root. Add any required site flags before the script filename, for example `--partition=NAME --account=ACCOUNT`. A typed request such as `--gres=gpu:TYPE:1` must match the spelling reported by the cluster. The [Slurm sbatch manual](https://slurm.schedmd.com/sbatch.html) documents submission options.
+Run every submission command from the project root. For the generic job below, pass your chosen partition before the script filename, for example `--partition=A40short`. The [Slurm sbatch manual](https://slurm.schedmd.com/sbatch.html) documents submission options.
 
 ```bash
 sbatch --test-only --time=00:20:00 bender/run.sbatch smoke
