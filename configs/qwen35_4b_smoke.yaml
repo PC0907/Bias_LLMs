@@ -1,0 +1,7 @@
+model: Qwen/Qwen3.5-4B
+# Resolve the local main ref or single cached snapshot and record its SHA.
+revision: cached
+enable_thinking: false
+batch_size: 2
+max_new_tokens: 64
+seed: 417
