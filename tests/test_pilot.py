@@ -47,6 +47,19 @@ class Pilot(unittest.TestCase):
         effects = summarize(evaluate(self.keys,replies))["effects"]
         self.assertEqual(next(iter(effects.values()))["estimate"],1)
 
+    def test_qwen_turn_marker(self):
+        key = next(k for k in self.keys if k["id"] == "p0128")
+        raw = "[16, 13, 6, 2]<|im_end|>\n"
+        result = evaluate([key], [dict(id=key["id"], response=raw)])[0]
+        self.assertFalse(result["invalid"])
+        self.assertEqual(result["correct"], key["gold"] == [16, 13, 6, 2])
+        self.assertEqual(result["response"], raw)
+        for bad in ("[1]<|im_end|> extra", "[1]<|im_end|><|im_end|>", "[1<|im_end|>]",
+                    "[1] [2]<|im_end|>", "[true]<|im_end|>", "[]<|im_end|>"):
+            with self.subTest(response=bad):
+                row = evaluate([key], [dict(id=key["id"], response=bad)])[0]
+                self.assertEqual(row["error"], "format")
+
     def test_bad_replies(self):
         k = self.keys[0]
         for bad in ["[true]", "[]", None, "no", [2.0]]:

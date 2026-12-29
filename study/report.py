@@ -6,7 +6,7 @@ from pathlib import Path
 import random
 from statistics import mean
 
-from .io import digest, read_rows, write_json, write_rows
+from .io import digest, parse_proof, read_rows, write_json, write_rows
 
 
 def evaluate(keys, replies):
@@ -17,13 +17,8 @@ def evaluate(keys, replies):
     results = []
     for k in keys:
         r = by_id[k["id"]]
-        seq = r["response"]
-        if isinstance(seq, str):
-            try:
-                seq = json.loads(seq)
-            except ValueError:
-                seq = None
-        valid = type(seq) is list and bool(seq) and all(type(x) is int for x in seq)
+        seq = parse_proof(r["response"])
+        valid = seq is not None
         first = seq[0] if valid else None
         correct = valid and seq == k["gold"]
         if not valid:

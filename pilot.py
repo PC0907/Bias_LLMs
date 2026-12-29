@@ -5,6 +5,8 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
+from study.io import parse_proof
+
 # Plural labels are used in universal rules. No demo target occurs in the test set.
 DEMOS = [
     ("roses", "flowers"), ("pianos", "instruments"), ("rubies", "gems"),
@@ -137,12 +139,8 @@ def score(keys, replies):
         raise ValueError("Expected exactly one reply per prompt ID, with no extra IDs.")
     results = defaultdict(dict)
     for k in keys:
-        raw = answers[k["id"]]
-        try:
-            seq = json.loads(raw) if isinstance(raw, str) else raw
-        except ValueError:
-            seq = None
-        valid = type(seq) is list and bool(seq) and all(type(x) is int for x in seq)
+        seq = parse_proof(answers[k["id"]])
+        valid = seq is not None
         first = seq[0] if valid else None
         results[k["neutral"], k["count"]][k["pair"], k["aligned"]] = (
             valid and seq == k["gold"], first == k["cue"],

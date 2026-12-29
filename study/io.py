@@ -4,6 +4,19 @@ import json
 from pathlib import Path
 
 
+def parse_proof(response):
+    """Accept a nonempty integer array with at most one trailing Qwen turn marker."""
+    if isinstance(response, str):
+        payload = response.rstrip(" \t\r\n").removesuffix("<|im_end|>")
+        try:
+            response = json.loads(payload)
+        except ValueError:
+            return None
+    if type(response) is list and response and all(type(x) is int for x in response):
+        return response
+    return None
+
+
 def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
