@@ -6,6 +6,21 @@ This repository contains an exploratory experiment, an offline data audit, a one
 
 **Start here** · [Bender runbook](bender/README.md) · [Experimental protocol and related work](docs/protocol.md) · [Research decisions](docs/roadmap.md)
 
+## Experiment 02 · Does familiarity help after the first step?
+
+Across 384 matched comparisons, Qwen completed 86 proofs with a familiar association and 74 with a permuted starting word. Ten of those 12 net additional proofs came from comparisons where only one response started correctly. When both started correctly, the scores were 71 and 69 out of 167. The [matched results](docs/experiment_02_results.md) include exploratory intervals and checks for truncation and extra rule IDs.
+
+One example illustrates the trade-off. In a puzzle about bees, rule 7 leads to reptiles and rule 16 to insects. The control replaces *bees* with *tennis*. Both versions have the same valid proof for each row below.
+
+| Which branch reaches the goal? | Correct proof | Semantic output | Control output |
+|---|---|---|---|
+| Insects | `[16, 2, 8, 9]` | o0235 · `[16, 2, 8, 9]` | o0372 · `[7, 16, 2, 8, 9]` |
+| Reptiles | `[7, 10, 8, 9]` | o0187 · `[16, 2, 4, 12, 15, 14, 13, 3]` | o0091 · `[7, 10, 8, 9]` |
+
+After the downstream swap, the semantic response still starts with rule 16. The control starts with rule 7 in both cases. This example shows why choosing a familiar branch and adapting to the goal need separate tests.
+
+To reproduce the analysis from the tracked replies, run `python3 -m study.prepare`, `python3 -m study.order` and `python3 -m study.order_diagnostics` from the repository root. No GPU is required.
+
 ## Local check
 
 Run from this directory with Python 3.10–3.13. The data checks and scoring use only the standard library. The optional generation test runs locally if PyTorch and Transformers are available. It constructs a tiny random model and never downloads weights.

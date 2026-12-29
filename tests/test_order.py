@@ -2,7 +2,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from study import order
+from study import order, order_diagnostics
 from study.diagnose import trace
 from study.io import read_rows
 from study.report import evaluate
@@ -62,3 +62,24 @@ class Order(unittest.TestCase):
             self.assertTrue(order.measure(both)["both_starts"])
             self.assertEqual((diagnostic["failure"], diagnostic["prefix"]), ("disconnected", 1))
         self.assertTrue(all(r["unusable"] for r in self.simulate(lambda k: "oops")))
+
+    def test_matched_diagnostics(self):
+        def policy(k):
+            if not k["neutral"]:
+                return k["gold"]
+            if k["aligned"]:
+                return [k["other"], *k["gold"]]
+            return k["gold"][:1]
+
+        rows = self.simulate(policy)
+        pairs = order_diagnostics.match(rows)
+        self.assertEqual(order_diagnostics.split_wins(pairs), [192, 0, 192, 0])
+        self.assertEqual(sum(c["extra_start"] for s, c in pairs), 192)
+        self.assertFalse(any(c["correct"] for s, c in pairs))
+        report = order_diagnostics.render(rows)
+        self.assertIn("Two correct starts | 192/192 (100.0%) | 0/192", report)
+        self.assertIn("Either pattern | 384/384 (100.0%) | 192/384", report)
+        with self.assertRaises(ValueError):
+            order_diagnostics.match(rows[:-1])
+        with self.assertRaises(ValueError):
+            order_diagnostics.match(rows + rows[:1])

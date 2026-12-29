@@ -1,0 +1,9 @@
+# Experiment 03. Generation settings match the Qwen3.5-4B order experiment.
+model: Qwen/Qwen3.5-4B
+revision: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+enable_thinking: false
+batch_size: 2
+max_new_tokens: 64
+seed: 417
+# Independent seed for new graphs and deterministic ordering of matched pairs.
+graph_seed: 310417

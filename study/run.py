@@ -84,14 +84,28 @@ def model_class(config):
     return AutoModelForCausalLM
 
 
-def generate(model, tokenizer, rows, budget, *, enable_thinking=None):
-    import torch
+def chat_inputs(tokenizer, rows, enable_thinking):
+    """Append any supplied assistant prefix after the normal generation marker."""
     conversations = [[{"role": "user", "content": r["prompt"]}] for r in rows]
     template_options = {} if enable_thinking is None else {"enable_thinking": enable_thinking}
     inputs = tokenizer.apply_chat_template(
         conversations, tokenize=True, add_generation_prompt=True, padding=True,
         truncation=False, return_dict=True, return_tensors="pt", **template_options)
-    inputs = inputs.to(model.device)
+    if not any(r.get("prefix") for r in rows):
+        return inputs
+    tokens = []
+    for row, ids, mask in zip(rows, inputs["input_ids"], inputs["attention_mask"]):
+        prefix = row.get("prefix", "")
+        extra = tokenizer.encode(prefix, add_special_tokens=False) if prefix else []
+        if tokenizer.decode(extra, skip_special_tokens=False) != prefix:
+            raise ValueError(f"Assistant prefix failed tokenization check at {row['id']}")
+        tokens.append({"input_ids": ids[mask.bool()].tolist() + extra})
+    return tokenizer.pad(tokens, padding=True, return_attention_mask=True, return_tensors="pt")
+
+
+def generate(model, tokenizer, rows, budget, *, enable_thinking=None):
+    import torch
+    inputs = chat_inputs(tokenizer, rows, enable_thinking).to(model.device)
     width = inputs["input_ids"].shape[1]
     if width + budget > model.config.get_text_config().max_position_embeddings:
         raise ValueError("Context window exceeded. No automatic truncation.")
@@ -119,6 +133,8 @@ def generate(model, tokenizer, rows, budget, *, enable_thinking=None):
         replies.append(dict(id=r["id"], response=text, input_tokens=length,
                             output_tokens=len(tokens) if end is None else end+1,
                             hit_limit=end is None and len(tokens) == budget))
+        if "prefix" in r:
+            replies[-1]["prefix"] = r["prefix"]  # response contains generated tokens only
     return replies
 
 
@@ -134,8 +150,14 @@ def execute(data, out, config, checkpoint, device):
         raise ValueError("Batch size and token limit must be positive")
     prompts = read_rows(data / "prompts.jsonl")
     meta = json.loads((data / "dataset.json").read_text())
+    fields = {"prompt", "id"}
+    if meta.get("stage") == "experiment03":
+        fields.add("prefix")
+        if meta["graph_seed"] != config["graph_seed"] or any(
+                not re.fullmatch(r"(?:\[[1-9][0-9]*,)?", p.get("prefix", "")) for p in prompts):
+            raise ValueError("Invalid experiment 03 seed or prefix")
     if (meta["prompts"] != digest(data / "prompts.jsonl") or len(prompts) != meta["size"]
-            or any(set(p) != {"prompt","id"} for p in prompts)):
+            or any(set(p) != fields for p in prompts)):
         raise ValueError("Prompts do not match prepared data")
     signature = dict(config=config, dataset=meta, runner=digest(__file__),
                      python=platform.python_version(), dtype=str(dtype),
@@ -199,7 +221,11 @@ def main():
     print(f"Using {config['model']} revision {config['revision']}", flush=True)
     if args.check:
         model_class(config)
-        load_tokenizer(checkpoint, config)
+        tok = load_tokenizer(checkpoint, config)
+        if args.data:
+            samples = {r.get("prefix", ""): r for r in read_rows(args.data / "prompts.jsonl")}
+            chat_inputs(tok, list(samples.values()), config.get("enable_thinking"))
+            print(f"Checked chat inputs with {len(samples) - int('' in samples)} distinct assistant prefixes.")
         print("Cached model files and chat template checked.")
         return
     args.out.mkdir(parents=True, exist_ok=True)
