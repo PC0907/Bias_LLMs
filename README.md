@@ -6,6 +6,12 @@ This repository contains an exploratory experiment, an offline data audit, a one
 
 **Start here** · [Bender runbook](bender/README.md) · [Experimental protocol and related work](docs/protocol.md) · [Research decisions](docs/roadmap.md)
 
+## Experiment 05 · When does familiar wording help?
+
+With the correct first step supplied, Qwen3.5-4B often switched to a competing path when both the competitor and the correct continuation appeared later in the list. The planned order interaction appeared in 47 of 48 graphs. In an exploratory comparison, familiar wording yielded 34 more exact proofs when the continuation appeared earlier and two fewer when it appeared later. Experiment 04 gave a different pattern under a different layout design.
+
+Read the [research note and figures](docs/experiment_05_research_note.md), [design](docs/experiment_05.md) and [matched results](docs/experiment_05_results.md). Reproduce the audit with `python3 -m study.experiment05_diagnostics` from the repository root. Add `--figures` if Matplotlib is available.
+
 ## Experiment 02 · Does familiarity help after the first step?
 
 Across 384 matched comparisons, Qwen completed 86 proofs with a familiar association and 74 with a permuted starting word. Ten of those 12 net additional proofs came from comparisons where only one response started correctly. When both started correctly, the scores were 71 and 69 out of 167. The [matched results](docs/experiment_02_results.md) include exploratory intervals and checks for truncation and extra rule IDs.
