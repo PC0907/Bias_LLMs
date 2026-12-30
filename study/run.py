@@ -151,11 +151,12 @@ def execute(data, out, config, checkpoint, device):
     prompts = read_rows(data / "prompts.jsonl")
     meta = json.loads((data / "dataset.json").read_text())
     fields = {"prompt", "id"}
-    if meta.get("stage") == "experiment03":
+    if meta.get("stage") in ("experiment03", "experiment04"):
         fields.add("prefix")
+        pattern = r"\[[1-9][0-9]*," if meta["stage"] == "experiment04" else r"(?:\[[1-9][0-9]*,)?"
         if meta["graph_seed"] != config["graph_seed"] or any(
-                not re.fullmatch(r"(?:\[[1-9][0-9]*,)?", p.get("prefix", "")) for p in prompts):
-            raise ValueError("Invalid experiment 03 seed or prefix")
+                not re.fullmatch(pattern, p.get("prefix", "")) for p in prompts):
+            raise ValueError("Invalid experiment seed or assistant prefix")
     if (meta["prompts"] != digest(data / "prompts.jsonl") or len(prompts) != meta["size"]
             or any(set(p) != fields for p in prompts)):
         raise ValueError("Prompts do not match prepared data")

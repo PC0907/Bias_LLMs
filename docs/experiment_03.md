@@ -42,3 +42,18 @@ Read `runs/qwen35_4b/experiment03/report.md` and keep `manifest.json`, `replies.
 python3 -m study.experiment03 --config configs/qwen35_4b_exp03.yaml
 python3 -m study.experiment03 --report runs/qwen35_4b/experiment03
 ```
+
+## Follow-up analysis
+
+The [matched order analysis](experiment_03_results.md) traces the next rule after both legal starting IDs appear. In the forced condition, 224 responses emitted the competing start immediately. All 224 followed it with the rule connected to that branch. In 159 the model traversed the entire competing chain, although only six stopped there. This is a property of the generated sequences. It does not show whether the model internally searched both branches.
+
+The tea puzzle illustrates the order effect. Both prompts have the same supplied prefix `[2,`, the same goal and the same rule IDs. Rule 2 goes from tea to beverages. Rule 4 goes from tea to tools. After rule 2, only rule 13 continues from beverages.
+
+| Response ID | Display order | Reconstructed response | Result |
+|---|---|---|---|
+| e3_0258 | 2 before 4 | `[2, 4, 1, 8, 11]` | Switches to tools and reaches class 252 |
+| e3_0000 | 4 before 2 | `[2, 13, 14, 3]` | Reaches the requested class 586 |
+
+Moving the correct rule later simultaneously moves its competitor earlier. A follow-up should hold the correct rule and its continuation fixed, move the competitor across it by exchanging positions with an unrelated rule, and include a matched swap of unrelated rules. Keep numeric IDs attached to their rules. Measure immediate competitor emissions and exact continuations separately. Test on fresh graphs before interpreting a mechanism.
+
+To reproduce the diagnostic tables from tracked replies, prepare the earlier datasets with `python3 -m study.prepare` and `python3 -m study.order`, then run `python3 -m study.experiment03` and `python3 -m study.experiment03_diagnostics`. The last command prints the tables without changing saved runs.

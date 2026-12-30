@@ -5,6 +5,7 @@ import tempfile
 import unittest
 
 from study import experiment03 as exp
+from study import experiment03_diagnostics as diag
 from study.io import read_rows, write_json, write_rows
 
 
@@ -97,6 +98,27 @@ class Experiment03(unittest.TestCase):
         contrasts = exp.summarize(rows)["contrasts"]
         self.assertEqual([c["difference"] for c in contrasts], [0.5, 1, 0, 1])
         self.assertEqual(contrasts[0]["interval95"], [0.5, 0.5])
+
+    def test_competing_start_trace(self):
+        i = next(i for i, k in enumerate(self.keys) if k["task"] == "forced")
+        k = self.keys[i]
+        prompt = self.prompts[i]["prompt"]
+        rival = k["other"] if k["aligned"] else k["cue"]
+        competing = next(t for t in self.keys if t["pair"] == k["pair"]
+                         and t["cue_low"] == k["cue_low"] and t["aligned"] != k["aligned"])
+        self.assertEqual(rival, competing["gold"][0])
+        tail = json.dumps([rival, competing["gold"][1], 999])[1:]
+        switched = exp.score(k, dict(oracle(k), response=tail))
+        self.assertEqual(diag.trace_second_start(prompt, switched), (2, 3))
+        self.assertTrue(diag.annotate(switched)["restart"])
+        self.assertIsNone(diag.trace_second_start(prompt, self.rows[i]))
+
+    def test_display_contrast(self):
+        forced = [diag.annotate(r) for r in self.rows if r["task"] == "forced"]
+        for r in forced:
+            r["restart"] = r["cue_first"] == r["aligned"]
+        self.assertEqual(diag.contrast(forced, "restart"), "-100.0 [-100.0, -100.0]")
+        self.assertEqual(diag.contrast(forced, "restart", True), "+0.0 [+0.0, +0.0]")
 
 
 @unittest.skipUnless(all(importlib.util.find_spec(p) for p in ("torch", "transformers", "tokenizers")),

@@ -1,0 +1,8 @@
+# Experiment 04. Keep the model, decoding and budget from Experiment 03.
+model: Qwen/Qwen3.5-4B
+revision: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+enable_thinking: false
+batch_size: 2
+max_new_tokens: 64
+seed: 417
+graph_seed: 410417
