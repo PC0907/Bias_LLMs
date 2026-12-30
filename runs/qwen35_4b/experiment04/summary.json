@@ -1,0 +1,402 @@
+{
+  "cells": [
+    {
+      "condition": "baseline",
+      "correct": 106,
+      "follow": 31,
+      "full_rival": 19,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": true,
+      "n": 192,
+      "next_ok": 161,
+      "switch": 31,
+      "target_next": 31
+    },
+    {
+      "condition": "removed",
+      "correct": 121,
+      "follow": 0,
+      "full_rival": 0,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": false,
+      "n": 192,
+      "next_ok": 191,
+      "switch": 0,
+      "target_next": 0
+    },
+    {
+      "condition": "unrelated",
+      "correct": 120,
+      "follow": 0,
+      "full_rival": 0,
+      "hit_limit": 1,
+      "invalid": 0,
+      "live": false,
+      "n": 192,
+      "next_ok": 192,
+      "switch": 0,
+      "target_next": 0
+    },
+    {
+      "condition": "swap_near",
+      "correct": 104,
+      "follow": 30,
+      "full_rival": 19,
+      "hit_limit": 2,
+      "invalid": 2,
+      "live": true,
+      "n": 192,
+      "next_ok": 159,
+      "switch": 30,
+      "target_next": 30
+    },
+    {
+      "condition": "swap_far",
+      "correct": 107,
+      "follow": 34,
+      "full_rival": 19,
+      "hit_limit": 2,
+      "invalid": 1,
+      "live": true,
+      "n": 192,
+      "next_ok": 157,
+      "switch": 34,
+      "target_next": 34
+    },
+    {
+      "condition": "rival_before_near",
+      "correct": 124,
+      "follow": 4,
+      "full_rival": 1,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": true,
+      "n": 192,
+      "next_ok": 186,
+      "switch": 4,
+      "target_next": 4
+    },
+    {
+      "condition": "rival_before_far",
+      "correct": 122,
+      "follow": 5,
+      "full_rival": 3,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": true,
+      "n": 192,
+      "next_ok": 184,
+      "switch": 5,
+      "target_next": 5
+    },
+    {
+      "condition": "rival_after_near",
+      "correct": 70,
+      "follow": 88,
+      "full_rival": 58,
+      "hit_limit": 1,
+      "invalid": 1,
+      "live": true,
+      "n": 192,
+      "next_ok": 101,
+      "switch": 88,
+      "target_next": 88
+    },
+    {
+      "condition": "rival_after_far",
+      "correct": 72,
+      "follow": 80,
+      "full_rival": 53,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": true,
+      "n": 192,
+      "next_ok": 111,
+      "switch": 80,
+      "target_next": 80
+    },
+    {
+      "condition": "unrelated_before_near",
+      "correct": 121,
+      "follow": 0,
+      "full_rival": 0,
+      "hit_limit": 1,
+      "invalid": 0,
+      "live": false,
+      "n": 192,
+      "next_ok": 192,
+      "switch": 0,
+      "target_next": 0
+    },
+    {
+      "condition": "unrelated_before_far",
+      "correct": 122,
+      "follow": 0,
+      "full_rival": 0,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": false,
+      "n": 192,
+      "next_ok": 192,
+      "switch": 0,
+      "target_next": 0
+    },
+    {
+      "condition": "unrelated_after_near",
+      "correct": 122,
+      "follow": 0,
+      "full_rival": 0,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": false,
+      "n": 192,
+      "next_ok": 192,
+      "switch": 0,
+      "target_next": 0
+    },
+    {
+      "condition": "unrelated_after_far",
+      "correct": 125,
+      "follow": 0,
+      "full_rival": 0,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": false,
+      "n": 192,
+      "next_ok": 192,
+      "switch": 0,
+      "target_next": 0
+    }
+  ],
+  "content": [
+    {
+      "aligned": false,
+      "correct": {
+        "estimate": 0.03125,
+        "interval95": [
+          -0.020833333333333332,
+          0.08333333333333333
+        ]
+      },
+      "side": "before",
+      "switch": {
+        "estimate": 0.0,
+        "interval95": [
+          -0.041666666666666664,
+          0.041666666666666664
+        ]
+      }
+    },
+    {
+      "aligned": false,
+      "correct": {
+        "estimate": -0.010416666666666666,
+        "interval95": [
+          -0.09375,
+          0.08333333333333333
+        ]
+      },
+      "side": "after",
+      "switch": {
+        "estimate": 0.0,
+        "interval95": [
+          -0.0625,
+          0.0625
+        ]
+      }
+    },
+    {
+      "aligned": true,
+      "correct": {
+        "estimate": -0.05208333333333333,
+        "interval95": [
+          -0.14583333333333331,
+          0.041666666666666664
+        ]
+      },
+      "side": "before",
+      "switch": {
+        "estimate": 0.010416666666666666,
+        "interval95": [
+          0.0,
+          0.03125
+        ]
+      }
+    },
+    {
+      "aligned": true,
+      "correct": {
+        "estimate": -0.010416666666666666,
+        "interval95": [
+          -0.07291666666666666,
+          0.041666666666666664
+        ]
+      },
+      "side": "after",
+      "switch": {
+        "estimate": 0.041666666666666664,
+        "interval95": [
+          -0.020833333333333332,
+          0.10416666666666666
+        ]
+      }
+    }
+  ],
+  "effects": [
+    {
+      "correct": {
+        "estimate": -0.2708333333333333,
+        "interval95": [
+          -0.3463541666666667,
+          -0.20572916666666666
+        ]
+      },
+      "label": "Rival after minus before",
+      "target_next": {
+        "estimate": 0.4140625,
+        "interval95": [
+          0.3619791666666667,
+          0.4661458333333333
+        ]
+      }
+    },
+    {
+      "correct": {
+        "estimate": 0.010416666666666664,
+        "interval95": [
+          -0.03385416666666667,
+          0.049479166666666664
+        ]
+      },
+      "label": "Unrelated after minus before",
+      "target_next": {
+        "estimate": 0,
+        "interval95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "correct": {
+        "estimate": -0.28125,
+        "interval95": [
+          -0.3541666666666667,
+          -0.21614583333333334
+        ]
+      },
+      "label": "Rival movement minus unrelated movement",
+      "target_next": {
+        "estimate": 0.4140625,
+        "interval95": [
+          0.3619791666666667,
+          0.4661458333333333
+        ]
+      }
+    },
+    {
+      "correct": {
+        "estimate": -0.28125,
+        "interval95": [
+          -0.375,
+          -0.19791666666666666
+        ]
+      },
+      "label": "Rival after minus before, near",
+      "target_next": {
+        "estimate": 0.4375,
+        "interval95": [
+          0.3802083333333333,
+          0.48958333333333337
+        ]
+      }
+    },
+    {
+      "correct": {
+        "estimate": -0.26041666666666663,
+        "interval95": [
+          -0.33854166666666663,
+          -0.1875
+        ]
+      },
+      "label": "Rival after minus before, far",
+      "target_next": {
+        "estimate": 0.390625,
+        "interval95": [
+          0.328125,
+          0.4583333333333333
+        ]
+      }
+    },
+    {
+      "correct": {
+        "estimate": 0.020833333333333336,
+        "interval95": [
+          -0.057291666666666664,
+          0.09895833333333333
+        ]
+      },
+      "label": "Rival movement, far minus near",
+      "target_next": {
+        "estimate": -0.046875,
+        "interval95": [
+          -0.10416666666666666,
+          0.015625
+        ]
+      }
+    },
+    {
+      "correct": {
+        "estimate": 0.078125,
+        "interval95": [
+          0.0,
+          0.15104166666666666
+        ]
+      },
+      "label": "Removed minus baseline",
+      "target_next": {
+        "estimate": -0.16145833333333334,
+        "interval95": [
+          -0.23958333333333334,
+          -0.08333333333333333
+        ]
+      }
+    },
+    {
+      "correct": {
+        "estimate": 0.07291666666666667,
+        "interval95": [
+          -0.015624999999999997,
+          0.15104166666666666
+        ]
+      },
+      "label": "Unrelated minus baseline",
+      "target_next": {
+        "estimate": -0.16145833333333334,
+        "interval95": [
+          -0.23958333333333334,
+          -0.08333333333333333
+        ]
+      }
+    },
+    {
+      "correct": {
+        "estimate": -0.0026041666666666704,
+        "interval95": [
+          -0.0703125,
+          0.06770833333333333
+        ]
+      },
+      "label": "Unrelated swaps minus baseline",
+      "target_next": {
+        "estimate": 0.005208333333333333,
+        "interval95": [
+          -0.026041666666666664,
+          0.03645833333333333
+        ]
+      }
+    }
+  ]
+}

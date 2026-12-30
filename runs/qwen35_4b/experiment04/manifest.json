@@ -1,0 +1,33 @@
+{
+  "signature": {
+    "config": {
+      "batch_size": 2,
+      "enable_thinking": false,
+      "graph_seed": 410417,
+      "max_new_tokens": 64,
+      "model": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "seed": 417
+    },
+    "cuda": "13.0",
+    "dataset": {
+      "graph_seed": 410417,
+      "key": "d5153b6a2b87833a7c3eb757c059c62fb14ffe3b9a9cce3de2423a2080ab101d",
+      "prompts": "4f9d42e3c87ff0908a493fb1203501441c5ec12c36778e34faea0675a18ef51a",
+      "size": 2496,
+      "stage": "experiment04"
+    },
+    "dtype": "torch.bfloat16",
+    "hardware": "NVIDIA A40",
+    "packages": {
+      "huggingface-hub": "1.14.0",
+      "safetensors": "0.7.0",
+      "tokenizers": "0.22.2",
+      "torch": "2.11.0",
+      "transformers": "5.8.0"
+    },
+    "python": "3.12.3",
+    "runner": "118e0980a52d23bd7f49a8fc695a56f58427570f1280175e27186f27b98766e7"
+  },
+  "started": "2026-12-30T08:44:51.738742+00:00"
+}
