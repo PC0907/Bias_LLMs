@@ -1,0 +1,479 @@
+{
+  "cells": [
+    {
+      "correct": 0.13020833333333334,
+      "follow": 161,
+      "hit_limit": 2,
+      "invalid": 1,
+      "live": true,
+      "log_odds": 2.0441726040492845,
+      "mass": 0.9724769662783695,
+      "n": 192,
+      "next_ok": 0.15625,
+      "order": "SRN",
+      "p_next": 0.21952500552672202,
+      "p_rival": 0.7199145505581229,
+      "switch": 161,
+      "target_next": 0.8385416666666666
+    },
+    {
+      "correct": 0.2864583333333333,
+      "follow": 116,
+      "hit_limit": 4,
+      "invalid": 2,
+      "live": true,
+      "log_odds": 0.761165120677712,
+      "mass": 0.974355659242538,
+      "n": 192,
+      "next_ok": 0.3802083333333333,
+      "order": "SNR",
+      "p_next": 0.3808276956093937,
+      "p_rival": 0.5827627924930258,
+      "switch": 117,
+      "target_next": 0.609375
+    },
+    {
+      "correct": 0.6302083333333334,
+      "follow": 60,
+      "hit_limit": 1,
+      "invalid": 1,
+      "live": true,
+      "log_odds": -2.1205985921381703,
+      "mass": 0.9591072272762041,
+      "n": 384,
+      "next_ok": 0.8307291666666666,
+      "order": "RSN",
+      "p_next": 0.7329453625581328,
+      "p_rival": 0.19634498181038815,
+      "switch": 62,
+      "target_next": 0.16145833333333334
+    },
+    {
+      "correct": 0.5338541666666666,
+      "follow": 116,
+      "hit_limit": 1,
+      "invalid": 1,
+      "live": true,
+      "log_odds": -1.24080901164416,
+      "mass": 0.983171933104633,
+      "n": 384,
+      "next_ok": 0.6848958333333334,
+      "order": "NSR",
+      "p_next": 0.6210702542435604,
+      "p_rival": 0.3208190879729278,
+      "switch": 117,
+      "target_next": 0.3046875
+    },
+    {
+      "correct": 0.4895833333333333,
+      "follow": 61,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": true,
+      "log_odds": -0.7826568894476319,
+      "mass": 0.9763264164091346,
+      "n": 192,
+      "next_ok": 0.6458333333333334,
+      "order": "RNS",
+      "p_next": 0.5585419390499116,
+      "p_rival": 0.3168931488473659,
+      "switch": 63,
+      "target_next": 0.328125
+    },
+    {
+      "correct": 0.5260416666666666,
+      "follow": 51,
+      "hit_limit": 1,
+      "invalid": 1,
+      "live": true,
+      "log_odds": -1.1734955458086915,
+      "mass": 0.9761598065664856,
+      "n": 192,
+      "next_ok": 0.7083333333333334,
+      "order": "NRS",
+      "p_next": 0.6059707778844386,
+      "p_rival": 0.2774382910236977,
+      "switch": 52,
+      "target_next": 0.2708333333333333
+    },
+    {
+      "correct": 0.71875,
+      "follow": 0,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": false,
+      "log_odds": -7.194043276259133,
+      "mass": 0.9722632548603992,
+      "n": 192,
+      "next_ok": 0.9895833333333334,
+      "order": "SRN",
+      "p_next": 0.9560775528687331,
+      "p_rival": 0.012929350613890458,
+      "switch": 0,
+      "target_next": 0.010416666666666666
+    },
+    {
+      "correct": 0.7604166666666666,
+      "follow": 0,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": false,
+      "log_odds": -7.829225570611015,
+      "mass": 0.9703217695930375,
+      "n": 192,
+      "next_ok": 1.0,
+      "order": "SNR",
+      "p_next": 0.9791998790252464,
+      "p_rival": 0.003968500340511385,
+      "switch": 0,
+      "target_next": 0.0
+    },
+    {
+      "correct": 0.75,
+      "follow": 0,
+      "hit_limit": 2,
+      "invalid": 2,
+      "live": false,
+      "log_odds": -7.401763417179002,
+      "mass": 0.9710625833268515,
+      "n": 384,
+      "next_ok": 0.9921875,
+      "order": "RSN",
+      "p_next": 0.9660536052936589,
+      "p_rival": 0.008045318142793452,
+      "switch": 0,
+      "target_next": 0.0
+    },
+    {
+      "correct": 0.7317708333333334,
+      "follow": 0,
+      "hit_limit": 1,
+      "invalid": 1,
+      "live": false,
+      "log_odds": -8.24378616495566,
+      "mass": 0.9835534927148465,
+      "n": 384,
+      "next_ok": 0.9973958333333334,
+      "order": "NSR",
+      "p_next": 0.9775806904456937,
+      "p_rival": 0.003487104171027891,
+      "switch": 0,
+      "target_next": 0.0
+    },
+    {
+      "correct": 0.7864583333333334,
+      "follow": 0,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": false,
+      "log_odds": -8.11147373875671,
+      "mass": 0.9837295086721807,
+      "n": 192,
+      "next_ok": 0.9947916666666666,
+      "order": "RNS",
+      "p_next": 0.9772596203569915,
+      "p_rival": 0.007950332643333691,
+      "switch": 0,
+      "target_next": 0.005208333333333333
+    },
+    {
+      "correct": 0.75,
+      "follow": 0,
+      "hit_limit": 0,
+      "invalid": 0,
+      "live": false,
+      "log_odds": -7.9655310320898325,
+      "mass": 0.9840693672301571,
+      "n": 192,
+      "next_ok": 0.9947916666666666,
+      "order": "NRS",
+      "p_next": 0.9717855158291634,
+      "p_rival": 0.004394746293988228,
+      "switch": 0,
+      "target_next": 0.0
+    }
+  ],
+  "content": [
+    {
+      "aligned": true,
+      "estimate": -0.07552083333333333,
+      "interval95": [
+        -0.11979166666666666,
+        -0.028645833333333332
+      ],
+      "metric": "target_next"
+    },
+    {
+      "aligned": true,
+      "estimate": -0.05993776511008305,
+      "interval95": [
+        -0.08836741278383338,
+        -0.0288213318477894
+      ],
+      "metric": "p_rival"
+    },
+    {
+      "aligned": true,
+      "estimate": 0.049479166666666664,
+      "interval95": [
+        0.005208333333333334,
+        0.09114583333333333
+      ],
+      "metric": "correct"
+    },
+    {
+      "aligned": false,
+      "estimate": -0.049479166666666664,
+      "interval95": [
+        -0.09895833333333333,
+        0.002604166666666666
+      ],
+      "metric": "target_next"
+    },
+    {
+      "aligned": false,
+      "estimate": -0.02530568669395267,
+      "interval95": [
+        -0.055563488315879365,
+        0.0062402360111311755
+      ],
+      "metric": "p_rival"
+    },
+    {
+      "aligned": false,
+      "estimate": 0.033854166666666664,
+      "interval95": [
+        -0.0078125,
+        0.07552083333333333
+      ],
+      "metric": "correct"
+    }
+  ],
+  "effects": [
+    {
+      "estimate": 0.5625,
+      "interval95": [
+        0.5130208333333334,
+        0.6145833333333334
+      ],
+      "label": "R after minus before, N later",
+      "metric": "target_next"
+    },
+    {
+      "estimate": 0.005208333333333333,
+      "interval95": [
+        -0.06510416666666667,
+        0.078125
+      ],
+      "label": "R after minus before, N earlier",
+      "metric": "target_next"
+    },
+    {
+      "estimate": 0.5572916666666666,
+      "interval95": [
+        0.4947916666666667,
+        0.6197916666666666
+      ],
+      "label": "Live interaction",
+      "metric": "target_next"
+    },
+    {
+      "estimate": 0.0078125,
+      "interval95": [
+        0.0,
+        0.015625
+      ],
+      "label": "Unrelated interaction",
+      "metric": "target_next"
+    },
+    {
+      "estimate": 0.5494791666666666,
+      "interval95": [
+        0.4869791666666667,
+        0.6145833333333334
+      ],
+      "label": "Live minus unrelated interaction",
+      "metric": "target_next"
+    },
+    {
+      "estimate": 0.4549936897151863,
+      "interval95": [
+        0.4167321707792257,
+        0.49316128514098667
+      ],
+      "label": "R after minus before, N later",
+      "metric": "p_rival"
+    },
+    {
+      "estimate": 0.023653368037395966,
+      "interval95": [
+        -0.012566767590185378,
+        0.05950042910448291
+      ],
+      "label": "R after minus before, N earlier",
+      "metric": "p_rival"
+    },
+    {
+      "estimate": 0.4313403216777903,
+      "interval95": [
+        0.4027319205976462,
+        0.45833090537367005
+      ],
+      "label": "Live interaction",
+      "metric": "p_rival"
+    },
+    {
+      "estimate": 0.00308904263204054,
+      "interval95": [
+        -0.0008445205298606245,
+        0.007623392481394534
+      ],
+      "label": "Unrelated interaction",
+      "metric": "p_rival"
+    },
+    {
+      "estimate": 0.4282512790457497,
+      "interval95": [
+        0.39816033636719744,
+        0.4561167036374027
+      ],
+      "label": "Live minus unrelated interaction",
+      "metric": "p_rival"
+    },
+    {
+      "estimate": -0.43276901199007484,
+      "interval95": [
+        -0.4684861796941415,
+        -0.3971281208350291
+      ],
+      "label": "R after minus before, N later",
+      "metric": "p_next"
+    },
+    {
+      "estimate": 0.038813895776385304,
+      "interval95": [
+        0.0008988129445897232,
+        0.07897275595916439
+      ],
+      "label": "R after minus before, N earlier",
+      "metric": "p_next"
+    },
+    {
+      "estimate": -0.47158290776646017,
+      "interval95": [
+        -0.5115707723016437,
+        -0.4300997482884556
+      ],
+      "label": "Live interaction",
+      "metric": "p_next"
+    },
+    {
+      "estimate": -0.0014730116992854808,
+      "interval95": [
+        -0.013182301229596618,
+        0.009922414296358756
+      ],
+      "label": "Unrelated interaction",
+      "metric": "p_next"
+    },
+    {
+      "estimate": -0.4701098960671747,
+      "interval95": [
+        -0.5094109643736597,
+        -0.42811005074076913
+      ],
+      "label": "Live minus unrelated interaction",
+      "metric": "p_next"
+    },
+    {
+      "estimate": 3.5232674545016684,
+      "interval95": [
+        3.155591754950971,
+        3.8998710648156703
+      ],
+      "label": "R after minus before, N later",
+      "metric": "log_odds"
+    },
+    {
+      "estimate": -0.2627327940159982,
+      "interval95": [
+        -0.5010836083674803,
+        -0.01663093195869199
+      ],
+      "label": "R after minus before, N earlier",
+      "metric": "log_odds"
+    },
+    {
+      "estimate": 3.7860002485176665,
+      "interval95": [
+        3.405397806224452,
+        4.12145281292275
+      ],
+      "label": "Live interaction",
+      "metric": "log_odds"
+    },
+    {
+      "estimate": 0.09541277327631785,
+      "interval95": [
+        -0.06267251879368511,
+        0.22970723476585894
+      ],
+      "label": "Unrelated interaction",
+      "metric": "log_odds"
+    },
+    {
+      "estimate": 3.690587475241349,
+      "interval95": [
+        3.2917569347600875,
+        4.067465987603403
+      ],
+      "label": "Live minus unrelated interaction",
+      "metric": "log_odds"
+    },
+    {
+      "estimate": -0.421875,
+      "interval95": [
+        -0.4791666666666667,
+        -0.3671875
+      ],
+      "label": "R after minus before, N later",
+      "metric": "correct"
+    },
+    {
+      "estimate": 0.026041666666666668,
+      "interval95": [
+        -0.0546875,
+        0.11197916666666667
+      ],
+      "label": "R after minus before, N earlier",
+      "metric": "correct"
+    },
+    {
+      "estimate": -0.4479166666666667,
+      "interval95": [
+        -0.5390625,
+        -0.3697916666666667
+      ],
+      "label": "Live interaction",
+      "metric": "correct"
+    },
+    {
+      "estimate": 0.026041666666666664,
+      "interval95": [
+        -0.013020833333333334,
+        0.06510416666666666
+      ],
+      "label": "Unrelated interaction",
+      "metric": "correct"
+    },
+    {
+      "estimate": -0.4739583333333333,
+      "interval95": [
+        -0.5651041666666666,
+        -0.3958333333333333
+      ],
+      "label": "Live minus unrelated interaction",
+      "metric": "correct"
+    }
+  ]
+}
