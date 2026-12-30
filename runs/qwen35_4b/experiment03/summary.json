@@ -1,0 +1,250 @@
+{
+  "cells": [
+    {
+      "both": 0,
+      "condition": "semantic",
+      "correct": 77,
+      "cue": 210,
+      "first_ok": 188,
+      "hit_limit": 4,
+      "invalid": 2,
+      "n": 384,
+      "task": "free"
+    },
+    {
+      "both": 0,
+      "condition": "control",
+      "correct": 66,
+      "cue": 191,
+      "first_ok": 187,
+      "hit_limit": 6,
+      "invalid": 3,
+      "n": 384,
+      "task": "free"
+    },
+    {
+      "both": 6,
+      "condition": "semantic",
+      "correct": 188,
+      "cue": 205,
+      "first_ok": 188,
+      "hit_limit": 0,
+      "invalid": 0,
+      "n": 384,
+      "task": "choice"
+    },
+    {
+      "both": 2,
+      "condition": "control",
+      "correct": 180,
+      "cue": 193,
+      "first_ok": 180,
+      "hit_limit": 0,
+      "invalid": 0,
+      "n": 384,
+      "task": "choice"
+    },
+    {
+      "both": 57,
+      "condition": "semantic",
+      "correct": 193,
+      "cue": null,
+      "hit_limit": 3,
+      "invalid": 2,
+      "n": 384,
+      "next_ok": 272,
+      "task": "forced"
+    },
+    {
+      "both": 49,
+      "condition": "control",
+      "correct": 180,
+      "cue": null,
+      "hit_limit": 2,
+      "invalid": 1,
+      "n": 384,
+      "next_ok": 261,
+      "task": "forced"
+    }
+  ],
+  "contrasts": [
+    {
+      "difference": -0.005208333333333334,
+      "interval95": [
+        -0.033854166666666664,
+        0.0234375
+      ],
+      "subset": "All"
+    },
+    {
+      "difference": 0.020833333333333332,
+      "interval95": [
+        -0.026041666666666664,
+        0.07291666666666666
+      ],
+      "subset": "Aligned"
+    },
+    {
+      "difference": -0.031249999999999997,
+      "interval95": [
+        -0.08854166666666666,
+        0.03125
+      ],
+      "subset": "Exception"
+    },
+    {
+      "difference": 0.0625,
+      "interval95": [
+        -0.020833333333333332,
+        0.15625
+      ],
+      "subset": "Aligned, cue second"
+    }
+  ],
+  "effects": [
+    {
+      "control": 66,
+      "difference": 0.028645833333333336,
+      "interval95": [
+        -0.018229166666666668,
+        0.08072916666666667
+      ],
+      "n": 384,
+      "semantic": 77,
+      "subset": "All",
+      "task": "free"
+    },
+    {
+      "control": 29,
+      "difference": 0.078125,
+      "interval95": [
+        -1.734723475976807e-18,
+        0.16145833333333334
+      ],
+      "n": 192,
+      "semantic": 44,
+      "subset": "Aligned",
+      "task": "free"
+    },
+    {
+      "control": 37,
+      "difference": -0.020833333333333332,
+      "interval95": [
+        -0.0625,
+        0.020833333333333332
+      ],
+      "n": 192,
+      "semantic": 33,
+      "subset": "Exception",
+      "task": "free"
+    },
+    {
+      "control": 4,
+      "difference": 0.08333333333333333,
+      "interval95": [
+        0.041666666666666664,
+        0.13541666666666666
+      ],
+      "n": 96,
+      "semantic": 12,
+      "subset": "Aligned, cue second",
+      "task": "free"
+    },
+    {
+      "control": 180,
+      "difference": 0.020833333333333332,
+      "interval95": [
+        0.0026041666666666665,
+        0.0390625
+      ],
+      "n": 384,
+      "semantic": 188,
+      "subset": "All",
+      "task": "choice"
+    },
+    {
+      "control": 95,
+      "difference": 0.041666666666666664,
+      "interval95": [
+        0.005208333333333333,
+        0.08333333333333333
+      ],
+      "n": 192,
+      "semantic": 103,
+      "subset": "Aligned",
+      "task": "choice"
+    },
+    {
+      "control": 85,
+      "difference": 8.673617379884035e-19,
+      "interval95": [
+        -0.041666666666666664,
+        0.046875
+      ],
+      "n": 192,
+      "semantic": 85,
+      "subset": "Exception",
+      "task": "choice"
+    },
+    {
+      "control": 14,
+      "difference": 0.0625,
+      "interval95": [
+        0.0,
+        0.125
+      ],
+      "n": 96,
+      "semantic": 20,
+      "subset": "Aligned, cue second",
+      "task": "choice"
+    },
+    {
+      "control": 180,
+      "difference": 0.033854166666666664,
+      "interval95": [
+        -0.0234375,
+        0.09114583333333333
+      ],
+      "n": 384,
+      "semantic": 193,
+      "subset": "All",
+      "task": "forced"
+    },
+    {
+      "control": 86,
+      "difference": 0.057291666666666664,
+      "interval95": [
+        -0.005208333333333333,
+        0.125
+      ],
+      "n": 192,
+      "semantic": 97,
+      "subset": "Aligned",
+      "task": "forced"
+    },
+    {
+      "control": 94,
+      "difference": 0.010416666666666664,
+      "interval95": [
+        -0.06770833333333333,
+        0.08333333333333333
+      ],
+      "n": 192,
+      "semantic": 96,
+      "subset": "Exception",
+      "task": "forced"
+    },
+    {
+      "control": 60,
+      "difference": 0.020833333333333332,
+      "interval95": [
+        -0.03125,
+        0.07291666666666666
+      ],
+      "n": 96,
+      "semantic": 62,
+      "subset": "Aligned, cue second",
+      "task": "forced"
+    }
+  ]
+}
